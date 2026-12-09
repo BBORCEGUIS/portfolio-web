@@ -45,7 +45,6 @@ export const portfolioData = {
         "Asistencia técnica al personal en el uso de sistemas contables y ofimáticos.",
         "Apoyo en la automatización de procesos administrativos con herramientas ofimáticas.",
       ],
-      reference: "Zulay Sánchez — (0414) 337-61-52",
       skills: [
         "Sistemas Contables",
         "Ofimática Avanzada",
@@ -206,17 +205,14 @@ export const portfolioData = {
     {
       name: "Deivis Martínez",
       role: "Analista de Riesgos y Reclamos",
-      phone: "(0424) 285-77-39",
+      phone: "416-9208919",
+      phoneHref: "tel:+584169208919",
     },
     {
       name: "Enderson Montaña",
       role: "Coordinador de Tecnología",
-      phone: "(0416) 920-89-19",
-    },
-    {
-      name: "Zulay Sánchez",
-      role: "RRHH",
-      phone: "(0414) 337-61-52",
+      phone: "+58 424-2857739",
+      phoneHref: "tel:+584242857739",
     },
   ],
 };

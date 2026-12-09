@@ -160,7 +160,7 @@ async function generatePDF() {
 
   // Referencias
   sectionTitle("Referencias");
-  const refColW = contentW / 3;
+  const refColW = contentW / references.length;
   for (let i = 0; i < references.length; i++) {
     const ref = references[i];
     const x = margin + i * refColW;
@@ -271,9 +271,6 @@ export default function CVPage() {
                     </li>
                   ))}
                 </ul>
-                {"reference" in job && job.reference && (
-                  <p className="mt-1 text-xs text-gray-500 italic">Referencia: {job.reference}</p>
-                )}
               </div>
             ))}
           </div>
@@ -338,7 +335,7 @@ export default function CVPage() {
           <h2 className="text-sm font-bold uppercase tracking-widest text-gray-900 border-b border-black/80 pb-1 mb-3">
             Referencias
           </h2>
-          <div className="grid sm:grid-cols-3 gap-4 text-sm">
+          <div className="grid sm:grid-cols-2 gap-4 text-sm">
             {references.map((ref) => (
               <div key={ref.name}>
                 <p className="font-semibold text-gray-900">{ref.name}</p>

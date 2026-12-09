@@ -8,7 +8,7 @@ export default function References() {
           <h2 className="text-3xl sm:text-4xl font-bold text-slate-900">Referencias</h2>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
+        <div className="grid sm:grid-cols-2 gap-6 mb-20">
           {portfolioData.references.map((ref) => (
             <div key={ref.name} className="glass rounded-2xl p-6 reveal">
               <div className="flex items-center gap-3 mb-4">
@@ -21,7 +21,7 @@ export default function References() {
                 </div>
               </div>
               <a
-                href={`tel:${ref.phone}`}
+                href={ref.phoneHref}
                 className="flex items-center gap-2 text-sm text-slate-600 hover:text-teal-800 transition-colors"
               >
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
