@@ -11,17 +11,19 @@ import References from "@/components/References";
 import Footer from "@/components/Footer";
 
 export default function Home() {
-  // Intersection Observer for reveal animations
   useEffect(() => {
+    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
+      { threshold: 0 }
     );
 
     document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));

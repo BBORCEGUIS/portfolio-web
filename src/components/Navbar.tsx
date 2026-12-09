@@ -12,23 +12,23 @@ const navLinks = [
   { label: "Referencias", href: "#references" },
 ];
 
-const focusOutline = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-200";
-const navLinkClass = `text-sm text-zinc-300 transition-colors hover:text-white ${focusOutline}`;
-const cvLinkClass = `inline-flex min-h-10 items-center rounded-lg border border-indigo-200/20 bg-indigo-200/5 px-3.5 text-sm font-semibold text-indigo-100 transition-colors hover:bg-indigo-200/15 ${focusOutline}`;
+const focusOutline = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-700";
+const navLinkClass = `text-sm text-slate-700 transition-colors hover:text-slate-900 ${focusOutline}`;
+const cvLinkClass = `inline-flex min-h-10 items-center rounded-lg border border-indigo-200 bg-indigo-50 px-3.5 text-sm font-semibold text-indigo-900 transition-colors hover:bg-indigo-100 ${focusOutline}`;
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0b0d15]/95 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-xl">
       <nav aria-label="Navegación principal" className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="flex min-h-16 items-center justify-between gap-4 lg:min-h-[4.5rem]">
           <a
             href="#hero"
             onClick={() => setMenuOpen(false)}
-            className={`inline-flex shrink-0 items-center gap-2.5 rounded-sm font-semibold tracking-tight text-zinc-100 ${focusOutline}`}
+            className={`inline-flex shrink-0 items-center gap-2.5 rounded-sm font-semibold tracking-tight text-slate-900 ${focusOutline}`}
           >
-            <span aria-hidden="true" className="grid size-8 place-items-center rounded-lg border border-indigo-200/20 bg-indigo-200/10 font-mono text-xs font-semibold text-indigo-100">
+            <span aria-hidden="true" className="grid size-8 place-items-center rounded-lg border border-indigo-200 bg-indigo-100 font-mono text-xs font-semibold text-indigo-900">
               BB
             </span>
             {portfolioData.personalInfo.shortName}
@@ -47,13 +47,13 @@ export default function Navbar() {
             aria-expanded={menuOpen}
             aria-controls="portfolio-menu"
             onClick={() => setMenuOpen((open) => !open)}
-            className={`inline-flex min-h-11 items-center rounded-lg border border-white/15 px-3.5 text-sm text-zinc-200 lg:hidden ${focusOutline}`}
+            className={`inline-flex min-h-11 items-center rounded-lg border border-slate-300 px-3.5 text-sm text-slate-700 lg:hidden ${focusOutline}`}
           >
             {menuOpen ? "Cerrar" : "Menú"}
           </button>
         </div>
 
-        <div id="portfolio-menu" hidden={!menuOpen} className="border-t border-white/10 pb-5 pt-3 lg:hidden">
+        <div id="portfolio-menu" hidden={!menuOpen} className="border-t border-slate-200 pb-5 pt-3 lg:hidden">
           <ul className="grid gap-1">
             {navLinks.map((link) => (
               <li key={link.href}>
