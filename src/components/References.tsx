@@ -65,22 +65,22 @@ export default function References() {
           <div className="grid sm:grid-cols-2 gap-4">
             <a
               href={`mailto:${portfolioData.personalInfo.email}`}
-              className="glass rounded-2xl p-6 flex items-center gap-4 group"
+              className="glass group flex min-w-0 items-center gap-3 rounded-2xl p-4 sm:gap-4 sm:p-6"
             >
               <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500/20 to-cyan-500/20 flex items-center justify-center shrink-0 group-hover:from-violet-500/30 group-hover:to-cyan-500/30 transition-all">
                 <svg className="w-5 h-5 text-violet-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
                 </svg>
               </div>
-              <div>
+              <div className="min-w-0">
                 <p className="text-xs text-zinc-500 mb-0.5">Correo electrónico</p>
-                <p className="text-sm font-medium text-white">{portfolioData.personalInfo.email}</p>
+                <p className="wrap-anywhere text-sm font-medium text-white">{portfolioData.personalInfo.email}</p>
               </div>
             </a>
 
             <a
               href={`tel:${portfolioData.personalInfo.phones[0]}`}
-              className="glass rounded-2xl p-6 flex items-center gap-4 group"
+              className="glass group flex min-w-0 items-center gap-3 rounded-2xl p-4 sm:gap-4 sm:p-6"
             >
               <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500/20 to-blue-500/20 flex items-center justify-center shrink-0 group-hover:from-cyan-500/30 group-hover:to-blue-500/30 transition-all">
                 <svg className="w-5 h-5 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>

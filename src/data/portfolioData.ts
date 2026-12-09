@@ -98,6 +98,11 @@ export const portfolioData = {
       id: "asistencia-personal",
       name: "Control de asistencia y reportes de personal",
       cvSummary: "Panel por departamento, cálculo de retrasos y exportación a Excel para apoyar la revisión de nómina.",
+      flow: [
+        { name: "SQL Server", detail: "Registros de entradas y salidas" },
+        { name: "ASP.NET Web API", detail: "Consultas por empleado y departamento" },
+        { name: "React", detail: "Panel de asistencia y exportación a Excel" },
+      ],
       role: "Desarrollo de interfaz y API",
       problem: "Recursos Humanos necesitaba consultar los registros de asistencia por departamento y revisar el detalle de cada empleado antes de preparar la nómina.",
       features: [
