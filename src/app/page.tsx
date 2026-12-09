@@ -31,23 +31,16 @@ export default function Home() {
 
   return (
     <>
-      {/* Background effects */}
-      <div className="gradient-mesh" />
-      <div className="grid-overlay" />
-
-      {/* Content */}
-      <div className="relative z-10">
-        <Navbar />
-        <main>
-          <Hero />
-          <Experience />
-          <Projects />
-          <Skills />
-          <Education />
-          <References />
-        </main>
-        <Footer />
-      </div>
+      <Navbar />
+      <main>
+        <Hero />
+        <Projects />
+        <Experience />
+        <Skills />
+        <Education />
+        <References />
+      </main>
+      <Footer />
     </>
   );
 }
