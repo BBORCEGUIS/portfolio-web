@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { portfolioData } from "@/data/portfolioData";
 
-function generatePDF(personalInfo: typeof portfolioData.personalInfo, experience: typeof portfolioData.experience, education: typeof portfolioData.education, skills: typeof portfolioData.skills, references: typeof portfolioData.references) {
-  const { jsPDF } = require("jspdf");
+async function generatePDF() {
+  const { jsPDF } = await import("jspdf");
+  const { personalInfo, experience, projects, education, skills, references } = portfolioData;
   const doc = new jsPDF({ unit: "mm", format: "a4" });
   const w = doc.internal.pageSize.getWidth();
   const margin = 20;
@@ -38,7 +39,7 @@ function generatePDF(personalInfo: typeof portfolioData.personalInfo, experience
     const color = options?.color || [60, 60, 60];
     doc.setFont("helvetica", bold ? "bold" : "normal");
     doc.setFontSize(size);
-    doc.setTextColor(...color);
+    doc.setTextColor(color[0], color[1], color[2]);
     const lines = doc.splitTextToSize(text, contentW);
     for (const line of lines) {
       checkPage(5);
@@ -111,6 +112,11 @@ function generatePDF(personalInfo: typeof portfolioData.personalInfo, experience
     y += 2;
   }
 
+  sectionTitle("Proyectos seleccionados");
+  for (const project of projects) {
+    writeBullet(`${project.name}. ${project.cvSummary}`);
+  }
+
   // Formación Académica
   sectionTitle("Formación Académica");
   for (const edu of education) {
@@ -176,10 +182,10 @@ function generatePDF(personalInfo: typeof portfolioData.personalInfo, experience
 }
 
 export default function CVPage() {
-  const { personalInfo, experience, education, skills, references } = portfolioData;
+  const { personalInfo, experience, projects, education, skills, references } = portfolioData;
 
   return (
-    <div className="min-h-screen bg-slate-950">
+    <div className="min-h-screen bg-slate-950 print:min-h-0 print:bg-white">
       {/* Top Bar — hidden on print */}
       <div className="no-print sticky top-0 z-50 flex items-center justify-between bg-slate-950 border-b border-slate-800 px-6 py-3">
         <Link
@@ -202,7 +208,7 @@ export default function CVPage() {
             Imprimir
           </button>
           <button
-            onClick={() => generatePDF(personalInfo, experience, education, skills, references)}
+            onClick={generatePDF}
             className="flex items-center gap-2 px-4 py-2 rounded-lg bg-violet-600 text-white text-sm font-medium hover:bg-violet-500 transition-colors"
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -247,7 +253,7 @@ export default function CVPage() {
           <h2 className="text-sm font-bold uppercase tracking-widest text-gray-900 border-b border-black/80 pb-1 mb-3">
             Experiencia Profesional
           </h2>
-          <div className="space-y-4">
+          <div className="space-y-4 print:space-y-2">
             {experience.map((job) => (
               <div key={job.company}>
                 <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5">
@@ -257,7 +263,7 @@ export default function CVPage() {
                   </div>
                   <span className="text-xs text-gray-500 font-mono whitespace-nowrap">{job.period}</span>
                 </div>
-                <ul className="mt-1.5 space-y-0.5">
+                <ul className="mt-1.5 space-y-0.5 print:mt-1 print:space-y-0">
                   {job.responsibilities.map((r) => (
                     <li key={r} className="flex items-start gap-2 text-sm text-gray-700">
                       <span className="mt-1.5 w-1 h-1 rounded-full bg-gray-400 shrink-0" />
@@ -273,12 +279,26 @@ export default function CVPage() {
           </div>
         </section>
 
+        <section className="mb-5">
+          <h2 className="text-sm font-bold uppercase tracking-widest text-gray-900 border-b border-black/80 pb-1 mb-3">
+            Proyectos seleccionados
+          </h2>
+          <ul className="space-y-1 print:space-y-0">
+            {projects.map((project) => (
+              <li key={project.id} className="break-inside-avoid text-sm leading-relaxed text-gray-700">
+                <strong className="text-gray-900">{project.name}.</strong>{" "}
+                {project.cvSummary}
+              </li>
+            ))}
+          </ul>
+        </section>
+
         {/* FORMACIÓN ACADÉMICA */}
         <section className="mb-5">
           <h2 className="text-sm font-bold uppercase tracking-widest text-gray-900 border-b border-black/80 pb-1 mb-3">
             Formación Académica
           </h2>
-          <div className="space-y-3">
+          <div className="space-y-3 print:space-y-2">
             {education.map((edu) => (
               <div key={edu.institution} className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5">
                 <div>
