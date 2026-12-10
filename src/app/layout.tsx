@@ -13,7 +13,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Bruberky Borceguís — Desarrollador Web & Soporte Técnico",
+  title: "Bruberky Borceguís — Desarrollador Junior",
   description:
     "Portafolio profesional de Bruberky Borceguís. TSU en Informática con experiencia en React, JavaScript, SQL Server y soporte técnico. Caracas, Venezuela.",
 };
