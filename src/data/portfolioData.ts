@@ -2,7 +2,7 @@ export const portfolioData = {
   personalInfo: {
     fullName: "BRUBERKY JOSÉ BORCEGUÍS MOTA",
     shortName: "Bruberky Borceguís",
-    title: "Desarrollador Web & Soporte Técnico",
+    title: "Desarrollador Junior",
     degree: "TSU en Informática",
     identityCard: "V-30.180.683",
     location: "Los Jardines del Valle, Caracas, Venezuela",
@@ -15,7 +15,7 @@ export const portfolioData = {
   experience: [
     {
       company: "Galilei Smart Solutions",
-      role: "Auxiliar de Tecnología",
+      role: "Desarrollador Junior",
       period: "Octubre 2023 — Actualidad",
       responsibilities: [
         "Desarrollo de interfaces web con React, JavaScript y TypeScript e integración con ASP.NET Web API.",
