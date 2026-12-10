@@ -38,7 +38,7 @@ export const portfolioData = {
     {
       company: "Consolidez",
       role: "Analista Contable",
-      period: "Julio 2021 — Actualidad",
+      period: "Julio 2021 — Octubre 2023",
       responsibilities: [
         "Registro y organización de datos contables en sistemas digitales.",
         "Generación de reportes financieros y cuadros comparativos.",
